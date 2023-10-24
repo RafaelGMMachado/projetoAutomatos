@@ -47,13 +47,6 @@ Dada uma palavra w ∈ {a, b}∗, você deverá implementar um DFA<sup>2</sup> q
 
 *<sup>2</sup>D FA é uma abreviação de um termo em inglês: deterministic ﬁnite automaton.*
 
-
-1
-<a name="br2"></a> 
-baababεaabaabaababa,bb
-
-Figura 1: DFA para abab
-
 &nbsp;
 
 # 1.  Descrição geral do DFA
