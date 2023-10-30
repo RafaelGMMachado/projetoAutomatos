@@ -1,3 +1,5 @@
+#include <stdio.h>
+
 static char alfabeto[3] = "ab";
 
 typedef struct Transicao {
@@ -8,15 +10,17 @@ typedef struct Transicao {
 
 char* strCopy(char copiada[], char copiar[]){
 	int i = 0;
-	while(copiar[i-1] != '\0'){
+	while(copiar[i] != '\0'){
 		copiada[i] = copiar[i];
+        i++;
 	}
+    copiada[i] = copiar[i];
 	return copiada;
 }
 
 int strLen(char string[]){
 	int count = 0;
-	while(string[i] != '\0'){
+	while(string[count] != '\0'){
 		count++;
 	}
 	return count;
@@ -24,11 +28,15 @@ int strLen(char string[]){
 
 int strCompare(char comparando[], char comparada[]){
 	int i = 0;
-	while(comparando[i-1] != '\0'){
+	while(comparando[i] != '\0'){
 		if (comparando[i] != comparada[i]){
 			return 1;
 		}
+        i++;
 	}
+    if (comparando[i] != comparada[i]){
+			return 1;
+    }
 	return 0;
 }
 
@@ -157,7 +165,7 @@ int main(){
     strCopy(estados[0], "eps");
     
     char estado[11];
-    for (i = 1; i <= strlen(palavra); i++) {
+    for (i = 1; i <= strLen(palavra); i++) {
         memset (&estado, 0, sizeof (estado) );
         memset (&estados[i], 0, sizeof (estados[i]) );
         estado[0] = palavra[0];
@@ -169,7 +177,7 @@ int main(){
     }
 
     Transicao sigma[strLen(palavra)+1];
-    constroi();
+    constroi(sigma, estados, palavra);
 
     for (i = 0; i <= strLen(palavra); i++) {
         printf("%s %s %s\n", sigma[i].valor, sigma[i].a, sigma[i].b);
