@@ -26,6 +26,15 @@ int strLen(char string[]){
 	return count;
 }
 
+void setZero(char string[]){
+	int i;
+	int size = strLen(string);
+	
+	for (i = 0; i < size; i++) {
+		string[i] = '\0';
+	}
+}
+
 int strCompare(char comparando[], char comparada[]){
 	int i = 0;
 	while(comparando[i] != '\0'){
@@ -68,7 +77,7 @@ void constroi(Transicao sigma[], char estados[][11], char palavra[11]){
         }
 
         char proxima[11];
-        memset (&proxima, 0, sizeof (proxima) );
+        setZero(proxima);
         strCopy(proxima, estados[i]);
         proxima[i] = alfabeto[0];
 
@@ -157,7 +166,7 @@ int main(){
 
     char testes[nTestes][201];
     for (i = 0; i < nTestes; i++){
-        memset (&testes[i], 0, sizeof (testes[i]) );
+        setZero(testes[i]);
         scanf("%s", testes[i]);
     }
 
@@ -166,8 +175,8 @@ int main(){
     
     char estado[11];
     for (i = 1; i <= strLen(palavra); i++) {
-        memset (&estado, 0, sizeof (estado) );
-        memset (&estados[i], 0, sizeof (estados[i]) );
+        setZero(estado);
+        setZero(estados[i]);
         estado[0] = palavra[0];
         for (j = 1; j < i; j++){
             estado[j] = palavra[j];
